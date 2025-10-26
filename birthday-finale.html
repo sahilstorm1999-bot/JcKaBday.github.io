@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 HAPPY BIRTHDAY 8085! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 25%, #fecfef 50%, #ff9a9e 75%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: birthdayGradient 12s ease infinite;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        @keyframes birthdayGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 25px;
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: cardEntrance 2s ease-out forwards;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes cardEntrance {
+            0% { 
+                transform: scale(0.3) rotate(180deg);
+                opacity: 0;
+            }
+            50% { 
+                transform: scale(1.1) rotate(90deg);
+                opacity: 0.7;
+            }
+            100% { 
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .card-header {
+            margin-bottom: 15px;
+        }
+
+        .birthday-title {
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowText 6s ease-in-out infinite;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+
+        @keyframes rainbowText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .birthday-subtitle {
+            font-size: 1.3rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            animation: bounceIn 2s ease-out 0.5s both;
+            line-height: 1.2;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: translateY(-100px); opacity: 0; }
+            60% { transform: translateY(30px); opacity: 1; }
+            80% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .message-section {
+            margin: 20px 0;
+            animation: slideInLeft 2s ease-out 1s both;
+        }
+
+        @keyframes slideInLeft {
+            0% { transform: translateX(-100px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .birthday-message {
+            font-size: 1rem;
+            line-height: 1.4;
+            background: linear-gradient(45deg, #fd0a0a, #2160e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .special-message {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg,#2160e9, #fd0a0a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+        }
+
+        .cake-animation {
+            font-size: 3.5rem;
+            margin: 15px 0;
+            animation: cakeFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { 
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-emojis {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: emojiFloat 8s linear infinite;
+        }
+
+        @keyframes emojiFloat {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+            90% { 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-100px) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .celebration-buttons {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 30px;
+            animation: slideInUp 2s ease-out 1.5s both;
+            flex-wrap: wrap;
+        }
+
+        @keyframes slideInUp {
+            0% { transform: translateY(100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .celebration-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .celebration-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .celebration-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .celebration-btn:hover::before {
+            left: 100%;
+        }
+
+        .sparkle-trail {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkleTrail 2s linear infinite;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes sparkleTrail {
+            0% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+            100% { opacity: 0; transform: scale(0) rotate(360deg); }
+        }
+
+        .birthday-year {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 3px 15px rgba(255,255,255,0.6);
+            margin-top: 15px;
+        }
+
+        .friendship-counter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            border: 2px solid rgba(255,255,255,0.2);
+            animation: counterGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes counterGlow {
+            0% { box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3); }
+            100% { box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6), 0 0 30px rgba(118, 75, 162, 0.4); }
+        }
+
+        .counter-title {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            font-weight: bold;
+        }
+
+        .counter-display {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .counter-unit {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 12px;
+            padding: 12px 10px;
+            min-width: 70px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            animation: counterPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes counterPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .counter-number {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            line-height: 1;
+        }
+
+        .counter-label {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.9);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .counter-message {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .counter-unit {
+                min-width: 70px;
+                padding: 12px 10px;
+            }
+            
+            .counter-number {
+                font-size: 1.6rem;
+            }
+            
+            .counter-label {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confetti-container" id="confettiContainer"></div>
+    <div class="floating-emojis" id="emojiContainer"></div>
+
+    <div class="birthday-card">
+        <div class="card-header">
+        <div class="celebration-buttons">
+        <button class="celebration-btn" onclick="moreConfetti()">🎊 More Confetti!</button>
+        <button class="celebration-btn" onclick="playMusic()">🎵 Your Fav Song!</button>
+        <button class="celebration-btn" onclick="window.location.href='index.html'">🔄 Re-live the Magic!</button>
+    </div>
+            <h1 class="birthday-title">🎉 HAPPY BIRTHDAY! 🎉</h1>
+            <p class="birthday-subtitle">To the most amazing <span class="highlight" style="color: #ff6b6b;font-weight: bold;">non-cutest 8085-processor based Late Replier</span> bestie ever! ✨</p>
+        </div>
+
+        <div class="cake-animation">🎂</div>
+
+        <div class="message-section">
+            <p class="birthday-message">
+                Another year of your incredible journey around the sun! 🌟<br>
+                You bring so much joy, laughter, and amazing energy to everyone around you (I really mean it and JC). 💕
+            </p>
+            
+            <p class="special-message">
+                May this new year bring you endless happiness, success, and all your dreams come true! 🌈
+            </p>
+
+            <p class="birthday-message">
+                Kaafi weeks socha ki iss ladki ko kya duu gift, fir brain said chodd na, baat rkta hu uski taraf dekhke, toh muu dusre jagah karti hai, akad mein rehti hai for no reason, kashala yevdha pudha pudha karaycha, fir heart said yaar ye paagal dost tedhi hai par meri hai.<br>
+                And really missing you, ur dumb messages, stickers, and our friendship alot lot. Please rescue our friendship. Dono milte baithte thoda akele (Har baar sabko saath aneki zaroorat nahi, we are matured JC). Life is too short, so lets just enjoy our individual life and not hold up grudges<br>
+                And yes, really ye small birthday GIFT achcha laga toh plz "CALL KARNA" without koi bahaana de (family ka phone aaya hai, bahar hu, gharpe friends aaye hai) and bina hichkichaye. Seriously achcha lagega🥳👯‍♀️
+            </p>
+
+            <div class="birthday-year">🎈 Cheers to Another Amazing Year Kidd! 🎈</div>
+        </div>
+
+        <div class="friendship-counter">
+            <div class="counter-title">💕 Our Friendship Journey 💕</div>
+            <div class="counter-display">
+                <div class="counter-unit">
+                    <span class="counter-number" id="days">0</span>
+                    <span class="counter-label">Days</span>
+                </div>
+                <div class="counter-unit">
+                    <span class="counter-number" id="hours">0</span>
+                    <span class="counter-label">Hours</span>
+                </div>
+                <div class="counter-unit">
+                    <span class="counter-number" id="minutes">0</span>
+                    <span class="counter-label">Minutes</span>
+                </div>
+                <div class="counter-unit">
+                    <span class="counter-number" id="seconds">0</span>
+                    <span class="counter-label">Seconds</span>
+                </div>
+            </div>
+            <div class="counter-message">Legit apan dono ki dosti ko itna time hua dekhh. Can you imagine??😭</div>
+        </div>
+        <div style="color: #ff6b6b;font-weight: bold;font-size: 1.1rem;">🎈 RETURN GIFT YOU HAVE TO GIVE ME TURANT: <br>1. You will not ignore and reply late to my messages (I dont care about others) and 2. Turant Call kar Paagal Aurat!👯‍♀️🎈</div>
+    
+    </div>
+
+    
+
+    <script>
+        // Initialize audio
+        let birthdayAudio = null;
+        let isPlaying = false;
+
+        // Create continuous confetti
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
+            
+            for (let i = 0; i < 3; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (Math.random() * 1 + 3) + 's';
+                container.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 6000);
+            }
+        }
+
+        // Create floating birthday emojis
+        function createEmoji() {
+            const emojis = ['🎂', '🎈', '🎉', '🎁', '✨', '💖', '🌟', '🎊', '🥳', '👑', '💫', '🦄'];
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDelay = Math.random() * 8 + 's';
+            emoji.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.getElementById('emojiContainer').appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 10000);
+        }
+
+        // More confetti button
+        function moreConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createConfetti, i * 50);
+            }
+        }
+
+        // Play birthday music
+        function playMusic() {
+            if (!birthdayAudio) {
+                // Create audio element on first click
+                birthdayAudio = new Audio('bolly2.mp3');
+                birthdayAudio.loop = true;
+                birthdayAudio.volume = 0.7;
+            }
+
+            if (!isPlaying) {
+                birthdayAudio.play()
+                    .then(() => {
+                        isPlaying = true;
+                        // Update button text
+                        const musicBtn = event.target;
+                        musicBtn.textContent = '🎵 Stop Music';
+                        
+                        // Show a fun message
+                        setTimeout(() => {
+                            alert('🎵 Let the birthday party begin! 🎉');
+                        }, 500);
+                    })
+                    .catch((error) => {
+                        console.log('Audio play failed:', error);
+                        alert('🎵 Click again to start the party music! 🎵');
+                    });
+            } else {
+                birthdayAudio.pause();
+                birthdayAudio.currentTime = 0;
+                isPlaying = false;
+                // Update button text back
+                const musicBtn = event.target;
+                musicBtn.textContent = '🎵 Party Music!';
+                alert('🎵 Music stopped! Click again to restart the party! 🎵');
+            }
+        }
+
+        // Mouse trail sparkles
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() < 0.1) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle-trail';
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                document.body.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 2000);
+            }
+        });
+
+        // Friendship Counter
+        function updateFriendshipCounter() {
+            // Start date: April 1st, 2024 at 6:35 AM (using local time for consistency)
+            const startDate = new Date('2024-01-13T06:35:00');
+            const now = new Date();
+            
+            // Calculate the difference in milliseconds
+            const timeDiff = now.getTime() - startDate.getTime();
+            
+            // Convert to different units
+            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+            
+            // Update the display
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Start the counter and update every second
+        updateFriendshipCounter();
+        setInterval(updateFriendshipCounter, 1000);
+
+        // Start the celebration!
+        setInterval(createConfetti, 2000);
+        setInterval(createEmoji, 3000);
+
+        // Welcome message
+        setTimeout(() => {
+            alert('🎉 Welcome to your special birthday celebration! 🎉\nClick around and enjoy the magic! ✨');
+        }, 3000);
+    </script>
+</body>
+</html> 
